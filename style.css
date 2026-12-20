@@ -1,0 +1,302 @@
+/* style.css: the look of the profile page, on a phone first and then on wider screens. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* TODO 6: colours and type */
+:root {
+  --ink: #1e1b3a;
+  --paper: #f6f4ff;
+  --accent: #5b3fd1;
+  --accent-dark: #4527a0;
+  --accent-soft: #e6e0ff;
+  --highlight: #ffd166;
+  --card: #ffffff;
+  --line: #ddd6f5;
+  --hero-from: #2d1b69;
+  --hero-to: #5b3fd1;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.18em;
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  padding: 0.6rem 1rem;
+  background: var(--ink);
+  color: #fff;
+  border-radius: 8px;
+}
+
+.skip:focus {
+  top: 1rem;
+}
+
+/* TODO 7: the layout */
+header,
+nav,
+main,
+footer {
+  max-width: 70ch;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+/* Header as a coloured hero card */
+.intro {
+  margin-top: 1rem;
+  padding-block: 2rem;
+  text-align: center;
+  background: linear-gradient(135deg, var(--hero-from), var(--hero-to));
+  color: #fff;
+  border-radius: 16px;
+}
+
+.photo {
+  width: 160px;
+  height: 160px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 4px solid #fff;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.role {
+  font-weight: 600;
+  margin-block: 0.25rem 0.75rem;
+  color: var(--highlight);
+}
+
+/* Navigation */
+.jump {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--paper);
+}
+
+.jump ul,
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  list-style: none;
+  padding: 0;
+}
+
+.jump ul {
+  margin: 0;
+  padding-block: 0.75rem;
+}
+
+.jump a {
+  display: inline-block;
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.jump a:hover { background: var(--accent-soft); }
+
+main section {
+  margin-block: 2rem;
+}
+
+main section h2 {
+  border-left: 6px solid var(--accent);
+  padding-left: 0.6rem;
+}
+
+/* Skill chips */
+.skills li {
+  background: var(--accent-soft);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 0.25rem 0.9rem;
+  font-weight: 600;
+}
+
+/* Projects */
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1.25rem;
+}
+
+.project {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.project:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgb(45 27 105 / 0.18);
+}
+
+.project img {
+  width: 100%;
+  aspect-ratio: 8 / 5;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.links a {
+  display: inline-block;
+  padding: 0.35rem 1rem;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.links a:hover { background: var(--accent-dark); }
+
+.contact {
+  padding-left: 1.25rem;
+}
+
+footer {
+  padding-block: 1.5rem 2.5rem;
+  text-align: center;
+  border-top: 1px solid var(--line);
+}
+
+/* TODO 8: phones, wide screens and keyboards */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a,
+p,
+li {
+  overflow-wrap: anywhere;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Tablet and up: photo beside the text */
+@media (min-width: 40rem) {
+  .intro {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    text-align: left;
+  }
+}
+
+/* Laptop and desktop: wider, fuller layout */
+@media (min-width: 64rem) {
+  header,
+  nav,
+  main,
+  footer {
+    max-width: 72rem;
+    padding-inline: 2rem;
+  }
+
+  .intro {
+    padding: 3rem;
+    gap: 3rem;
+  }
+
+  .photo {
+    width: 220px;
+    height: 220px;
+  }
+
+  .intro h1 {
+    font-size: 3rem;
+  }
+
+  .lead {
+    font-size: 1.2rem;
+  }
+
+  main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    padding-block: 2rem;
+  }
+
+  main section {
+    margin-block: 0;
+  }
+
+  #projects,
+  #contact {
+    grid-column: 1 / -1;
+  }
+
+  .projects {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+    list-style: none;
+    padding: 0;
+  }
+}
+
+/* Respect people who turn off animation */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .project { transition: none; }
+  .project:hover { transform: none; }
+}
+main section,
+#top {
+  scroll-margin-top: 4.5rem;
+}
+
+.project h3 {
+  margin-top: 0.75rem;
+}
+
+footer a {
+  font-weight: 600;
+}
